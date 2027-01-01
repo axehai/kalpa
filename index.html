@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kalpa</title>
+<meta name="description" content="A paper calendar for Android. Pick up to six activities and tick off the days you do them.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="sheet">
+    <div class="wrap top">
+      <div>
+        <h1>Kalpa</h1>
+        <p class="lead">A paper calendar</p>
+        <p class="about">Finish a workout and put a tick on today. One tick doesn’t look like much. Do it for a few weeks and the month starts filling up with colour. You’ll want to add the next one.</p>
+        <p class="about">Kalpa is built around that feeling. You can see the work you’ve already put in and that makes it easier to show up again tomorrow.</p>
+        <p class="about quiet">I’m testing it now. It isn’t on Google Play yet.</p>
+      </div>
+      <section class="month" aria-label="A month in Kalpa">
+        <header>
+          <h2 id="name"></h2>
+          <button id="play"><svg viewBox="0 0 24 24"><path id="sign"/></svg></button>
+        </header>
+        <div role="img" aria-label="A calendar month filling up with coloured ticks and a few red crosses, one day at a time">
+          <div class="week"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="grid" id="grid"></div>
+        </div>
+        <p class="hint quiet">I made up this month.</p>
+      </section>
+    </div>
+  </div>
+  <div class="wrap say">
+    <p>Pick up to six activities. Each has its own colour so one look at the month tells you what you’re keeping up with and what’s slipping. A planned day you miss gets a red cross. Tomorrow is an empty square.</p>
+  </div>
+  <div class="wrap shots">
+    <figure><img src="images/day.webp" width="720" height="1280" alt="A day open in Kalpa, with Done and Missed beside each activity" loading="lazy"><figcaption>You can mark today and the last six days.</figcaption></figure>
+    <figure><img src="images/ideas.webp" width="720" height="1280" alt="Ideas for a first activity, such as Swim, Date night and Read" loading="lazy"><figcaption>Pick a first activity from 54 ideas or write your own.</figcaption></figure>
+    <figure><img src="images/dark.webp" width="720" height="1280" alt="The same month in the dark, with lighter pencil colours on black paper" loading="lazy"><figcaption>Dark mode is black paper.</figcaption></figure>
+  </div>
+  <div class="wrap maker">
+    <p>I’ve built mobile apps for about ten years and Kalpa is one of my own design experiments. The idea came from a flatmate’s calendar. It’s free with no ads and no tracking. It doesn’t even have internet access.</p>
+  </div>
+</main>
+<footer><div class="wrap"><a href="privacy/">Privacy policy</a></div></footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // The app's own marks, from Kalpa's drawings.
+  const DONE = '<path d="M4.5,18.2 C6.8,20.8 9.2,23.4 11.8,25.6" stroke-width="2.3" opacity=".88"/><path d="M10.8,24.8 C12.2,26.2 13.5,27.2 15,27.8" stroke-width="4.6"/><path d="M14.2,27.4 C18,21.5 22.8,14.8 28.2,8.5" stroke-width="3.1" opacity=".93"/><path d="M26,10.6 C27,9.4 27.8,8.6 28.2,8.5" stroke-width="1.5" opacity=".68"/>';
+  const MISSED = '<path d="M7.8,7.5 C10.2,10.2 13.4,13.8 16.2,16.8" stroke-width="2.2" opacity=".9"/><path d="M15.6,16.2 C18.4,19.2 21.4,22.2 24.8,25" stroke-width="3.8"/><path d="M24.5,7.8 C21.8,10.5 18.6,13.8 15.8,16.8" stroke-width="2.4" opacity=".9"/><path d="M16.2,16.4 C13.2,19.4 10.2,22.2 7.5,25.2" stroke-width="3.5" opacity=".95"/>';
+  const today = new Date(), year = today.getFullYear(), month = today.getMonth();
+  const days = new Date(year, month + 1, 0).getDate(), cells = [];
+
+  // Each colour is one activity. A mark is its number, or -1 for missed.
+  const marksOn = d => {
+    const day = new Date(year, month, d).getDay(), luck = n => (d * 37 + n * 53) % 10;
+    return [[0, true], [1, [1, 3, 5, 0].includes(day)], [2, day > 0 && day < 6], [3, day == 0]]
+      .filter(a => a[1]).map(([n]) => luck(n) < 1 ? -1 : n);
+  };
+  const write = (cell, d, wait, gap) => {
+    const all = marksOn(d), done = all.filter(m => m >= 0), missed = all.filter(m => m < 0);
+    cell.querySelectorAll('i').forEach(i => i.remove());
+    cell.insertAdjacentHTML('beforeend', done.map((m, i) => [m, i]).concat(missed.map((m, i) => [m, 5 - i])).map(([mark, slot], i) => {
+      const x = 11 + 27 * (slot % 3), y = slot < 3 ? 41 : 66;
+      return `<i style="left:${x}%;top:${y}%;--wait:${wait + i * gap}ms"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="var(--${mark < 0 ? 'red' : 'c' + mark})">${(mark < 0 ? MISSED : DONE).replaceAll('<path', '<path pathLength="1"')}</svg></i>`;
+    }).join(''));
+  };
+
+  // The pen stroke around today's date, as the app draws it.
+  const smooth = p => { p = Math.min(1, Math.max(0, p)); return p * p * (3 - 2 * p); };
+  const loop = (canvas, cell, part) => {
+    const size = cell.clientWidth, number = cell.querySelector('b'), dpr = devicePixelRatio || 1;
+    canvas.width = canvas.height = size * 1.5 * dpr;
+    const c = canvas.getContext('2d'), rad = Math.PI / 180, end = part * 120;
+    c.scale(dpr, dpr);
+    c.translate(size * .25 + number.offsetLeft + number.offsetWidth / 2, size * .25 + number.offsetTop + number.offsetHeight / 2);
+    c.rotate(-12 * rad);
+    const at = d => {
+      const a = (-35 - 395 * d) * rad, reach = 1 + .16 * (d - .5) + .014 * Math.sin(2 * a + 1);
+      return [Math.cos(a) * reach * (number.offsetWidth / 2 + size * .155), Math.sin(a) * reach * size * .19];
+    };
+    const points = [];
+    for (let i = 0; i <= Math.ceil(end); i++) points.push(at(Math.min(i, end) / 120));
+    const left = [], right = [];
+    points.forEach(([x, y], i) => {
+      const a = points[Math.max(i - 1, 0)], b = points[Math.min(i + 1, points.length - 1)], dx = b[0] - a[0], dy = b[1] - a[1];
+      const length = Math.hypot(dx, dy) || .001, d = i / 120;
+      const half = size * .019 * (.86 + .24 * dy / length) * (.45 + .55 * smooth(d / .05)) * (.22 + .78 * smooth((1 - d) / .16));
+      left.push([x - dy / length * half, y + dx / length * half]);
+      right.unshift([x + dy / length * half, y - dx / length * half]);
+    });
+    c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--loop');
+    c.beginPath(); left.concat(right).forEach(p => c.lineTo(...p)); c.fill();
+  };
+
+  // Time stands still while the month is paused, scrolled away or in a hidden tab.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = !still, seen = false, circled = null;
+  const run = (ms, each) => new Promise(end => {
+    let past = 0, last = performance.now();
+    const step = now => {
+      if (playing && seen) past += Math.min(now - last, 50);
+      last = now;
+      each?.(Math.min(1, past / ms));
+      past < ms ? requestAnimationFrame(step) : end();
+    };
+    requestAnimationFrame(step);
+  });
+  const circle = (d, part) => { circled = [d, part]; loop(cells[d].querySelector('canvas'), cells[d], part); };
+  const leave = d => cells[d]?.classList.remove('today');
+
+  // The first days take their time, the middle of the month hurries and the last days slow down again.
+  const pace = d => 210 + 790 * Math.max(smooth(1 - (d - 1) / 6), .6 * smooth(1 - (days - d) / 3));
+  const fill = async () => {
+    for (let d = 1; d <= days; d++) {
+      const time = pace(d), draw = Math.min(480, time * .7);
+      leave(d - 1);
+      cells[d].classList.add('today', 'past');
+      await run(draw, p => circle(d, smooth(p)));
+      write(cells[d], d, 0, Math.min(150, time * .2));
+      await run(time - draw + (time > 600 ? 260 : 0));
+    }
+  };
+  const clear = async () => {
+    for (let d = 1; d <= days; d++) cells[d].style.setProperty('--wait', d * 18 + 'ms');
+    $('grid').classList.add('clear');
+    leave(days);
+    await run(1100);
+    for (let d = 1; d <= days; d++) { cells[d].querySelectorAll('i').forEach(i => i.remove()); cells[d].classList.remove('past'); }
+    $('grid').classList.remove('clear');
+  };
+  const sign = () => {
+    $('play').ariaLabel = playing ? 'Pause the calendar' : 'Play the calendar';
+    $('sign').setAttribute('d', playing ? 'M9 6v12M15 6v12' : 'M8 5.5v13l10.5-6.5z');
+  };
+  const begin = async () => {
+    if (still) {
+      for (let d = 1; d <= days; d++) { cells[d].classList.add('past'); write(cells[d], d, 0, 0); }
+      cells[days].classList.add('today');
+      circle(days, 1);
+      await run(600);
+      await clear();
+    }
+    for (;;) { await run(500); await fill(); await run(4500); await clear(); }
+  };
+
+  $('name').innerHTML = `${today.toLocaleDateString('en-GB', { month: 'long' })} <span>${year}</span>`;
+  for (let d = 1; d <= days; d++) {
+    const cell = cells[d] = document.createElement('div');
+    cell.className = 'day';
+    cell.innerHTML = `<b>${d}</b><canvas></canvas>`;
+    if (d == 1) cell.style.gridColumnStart = (new Date(year, month, 1).getDay() + 6) % 7 + 1;
+    $('grid').append(cell);
+  }
+  sign();
+  $('play').onclick = () => { playing = !playing; sign(); };
+  const seer = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .25 });
+  seer.observe($('grid'));
+  const again = () => circled && circle(...circled);
+  addEventListener('resize', again);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', again);
+  document.fonts.ready.then(begin);
+}
+</script>
+</body>
+</html>
