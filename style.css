@@ -1,10 +1,11 @@
 @font-face{font-family:"Libre Caslon";src:url(fonts/libre-caslon-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;
-  --paper:#f6f1e4;--edge:#e8e0cf;--ink:#2a2a2e;--soft:#665f4e;--faint:#a8a192;--line:#d6cdb5;--red:#ba3028;--loop:#2a2a2e;--shade:#2a2a2e30;
+  --paper:#f6f1e4;--edge:#e8e0cf;--ink:#2a2a2e;--soft:#665f4e;--faint:#a8a192;--line:#d6cdb5;--red:#ba3028;--loop:#2a2a2e;--shade:#2a2a2e30;--flood:#2a2a2e;--on:#f6f1e4;
+  --on0:#8fabf0;--on1:#e2b548;--on2:#78bc88;--on3:#c795cf;--on4:#f2a9c2;--on5:#5fbbc9;
   --c0:#2d4b8a;--c1:#b38b18;--c2:#2e6b3f;--c3:#6b3f70;--c4:#c97b9a;--c5:#1d6b7a}
 @media(prefers-color-scheme:dark){:root{
-  --paper:#1f1c19;--edge:#141210;--ink:#f1e9d6;--soft:#ada48f;--faint:#716a5c;--line:#3a352e;--red:#e8796a;--loop:#f4dca6;--shade:#000a;
+  --paper:#1f1c19;--edge:#141210;--ink:#f1e9d6;--soft:#ada48f;--faint:#716a5c;--line:#3a352e;--red:#e8796a;--loop:#f4dca6;--shade:#000a;--flood:#1f1c19;--on:#f1e9d6;
   --c0:#8fabf0;--c1:#e2b548;--c2:#78bc88;--c3:#c795cf;--c4:#f2a9c2;--c5:#5fbbc9}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--edge);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -15,55 +16,60 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1120px;margin:auto;padding-inline:clamp(20px,5vw,56px)}
 
-.say{padding-top:clamp(48px,7vw,88px)}
-.say p{font:600 clamp(20px,2.6vw,28px)/1.4 "Libre Caslon",Georgia,serif;max-width:34em}
-.maker{padding-bottom:clamp(48px,7vw,88px)}
-.maker p{max-width:60ch}
-
-/* The sheet of paper, with the edges of the pages under it. */
-.sheet{overflow-x:clip;background:var(--paper);box-shadow:0 5px 0 -1px var(--paper),0 6px 0 -1px var(--line),0 10px 0 -2px var(--paper),0 11px 0 -2px var(--line),0 22px 26px -8px var(--shade)}
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center;padding-block:clamp(32px,5vw,64px)}
-.top h1{font-size:clamp(56px,8.5vw,104px);line-height:1;letter-spacing:-.02em;margin-left:-.04em}
-.lead{font:600 22px/1.3 "Libre Caslon",Georgia,serif;margin:10px 0 24px}
-.about{max-width:36ch}
-.about+.about{margin-top:14px}
+/* A sheet of paper with the edges of the pages under it. */
+.sheet,.pad{background:var(--paper);box-shadow:0 5px 0 -1px var(--paper),0 6px 0 -1px var(--line),0 10px 0 -2px var(--paper),0 11px 0 -2px var(--line),0 24px 30px -8px var(--shade)}
 .quiet{color:var(--soft);font-size:14px}
 
-.month header{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
-.month h2{font-size:clamp(32px,4.6vw,44px)}
-.month h2 span{font-size:22px;color:var(--soft);margin-left:4px}
-.month button{margin-left:auto;align-self:center;width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;padding:12px}
-.month button:hover{color:var(--ink)}
-.month button svg{display:block;width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.week{font-size:12px;font-weight:500;text-align:center;color:var(--soft);padding-bottom:10px}
-.grid{padding:0 1px 1px 0;grid-auto-rows:1fr}
-.day{aspect-ratio:1;position:relative;border:1px solid var(--line);margin:0 -1px -1px 0;background:none;padding:0;font:500 clamp(11px,1.3vw,14px)/1 Geist,sans-serif;font-variant-numeric:tabular-nums;color:var(--soft);text-align:left}
-.day b{position:absolute;left:14%;top:13%;font-weight:500}
-.day{color:var(--faint);transition:color .3s}
-.day.past{color:var(--soft)}
-.day.today{color:var(--ink);z-index:1}
-.day i{position:absolute;width:25%;height:25%}
-.day i svg{display:block;width:100%;height:100%}
-.day canvas{position:absolute;left:-25%;top:-25%;width:150%;height:150%;opacity:0;transition:opacity .35s}
-.day.today canvas{opacity:1;transition:none}
-/* The marks are written one pen stroke after another. */
-.day path{stroke-dasharray:1 2;animation:write .09s var(--wait,0ms) linear both}
-.day path:nth-child(2){animation-delay:calc(var(--wait,0ms) + 80ms)}
-.day path:nth-child(3){animation-delay:calc(var(--wait,0ms) + 150ms);animation-duration:.16s}
-.day path:nth-child(4){animation-delay:calc(var(--wait,0ms) + 290ms)}
-@keyframes write{from{visibility:hidden;stroke-dashoffset:1}to{visibility:visible;stroke-dashoffset:0}}
-.clear i{opacity:0;transition:opacity .45s var(--wait)}
-@media(prefers-reduced-motion:reduce){.day path{animation:none}.day,.day canvas,.clear i{transition:none}}
-.hint{margin-top:12px}
+main{overflow-x:clip}
+.top{display:grid;grid-template:"name" "pad" "story"/minmax(0,1fr);padding-block:28px 56px}
+.top header{grid-area:name}
+h1{font-size:clamp(60px,9vw,120px);line-height:1;letter-spacing:-.02em;margin-left:-.04em}
+.lead{font:600 clamp(21px,2.3vw,28px)/1.3 "Libre Caslon",Georgia,serif;margin-top:6px}
+.pad{grid-area:pad;position:relative;aspect-ratio:375/430;margin:22px -10px 0}
+.pad canvas{display:block;width:100%;height:100%}
+.pad button{position:absolute;right:6px;top:4.2%;width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;padding:12px}
+.pad button:hover{color:var(--ink)}
+.pad svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.story{grid-area:story;margin-top:44px;font-size:17px}
+.story p+p{margin-top:14px}
 
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);padding-block:clamp(36px,5vw,64px) clamp(44px,6vw,72px)}
-figure{margin:0}
-figure img{display:block;width:100%;height:auto;border-radius:clamp(14px,2vw,24px);box-shadow:0 0 0 1px var(--line),0 14px 28px -10px var(--shade)}
-figcaption{margin-top:18px;max-width:34ch}
-footer{border-top:1px solid var(--line);padding-block:24px 40px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
-footer a{padding-block:8px}
+.tour{padding-bottom:72px}
+.tour>p{font:600 21px/1.45 "Libre Caslon",Georgia,serif}
+.tour>div{display:grid;gap:20px;margin-top:36px}
+figure{margin:0;display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:20px;align-items:center}
+figure:nth-child(2) img{order:1}
+figure:nth-child(2){grid-template-columns:minmax(0,11fr) minmax(0,9fr)}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 12px 24px -12px var(--shade)}
+figure .low{object-position:50% 92%}
+figcaption{font-size:16px;line-height:1.5}
+
+footer{background:var(--flood);color:var(--on)}
+footer .wrap{padding-block:56px 40px}
+footer svg{width:clamp(34px,5vw,52px);display:inline-block;margin-right:clamp(6px,1vw,14px)}
+footer p{font:600 clamp(19px,2.1vw,25px)/1.5 "Libre Caslon",Georgia,serif;max-width:35em;margin:20px 0 32px}
+footer a{display:inline-block;padding-block:10px;font-size:15px}
+
+@media(min-width:760px){
+  .top{grid-template:"name pad" auto "story pad" 1fr/minmax(0,4fr) minmax(0,5fr);column-gap:clamp(36px,7vw,104px);padding-block:clamp(40px,5vw,64px) 88px}
+  .top header{align-self:end;padding-top:clamp(0px,3vw,48px)}
+  .pad{margin:0;width:min(100%,(100svh - 100px)*.872);min-width:340px;justify-self:end;align-self:start}
+  .story{margin-top:28px;max-width:38ch}
+  .tour{padding-block:24px 112px}
+  .tour>p{font-size:clamp(22px,2.5vw,28px);max-width:33em}
+  .tour>div{grid-template-columns:repeat(3,minmax(0,210px));justify-content:space-between;gap:32px;margin-top:56px}
+  figure,figure:nth-child(2){display:block}
+  figure:nth-child(2){margin-top:48px}
+  figure:nth-child(3){margin-top:96px}
+  figure img{aspect-ratio:9/16;border-radius:20px}
+  figcaption{margin-top:16px}
+}
+
+@media(min-width:1000px){
+  .tour{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:clamp(48px,7vw,104px);align-items:center}
+  .tour>p{font-size:25px}
+  .tour>div{margin-top:0;gap:28px}
+  .tour figcaption{font-size:15px}
+}
 
 .policy{max-width:calc(66ch + 2*clamp(20px,5vw,56px));padding-block:clamp(32px,6vw,72px) 72px}
 .policy h1{font-size:clamp(32px,6vw,44px);margin:20px 0 6px}
