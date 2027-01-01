@@ -35,7 +35,7 @@ h1{font-size:clamp(60px,9vw,120px);line-height:1;letter-spacing:-.02em;margin-le
 
 .get{display:inline-block;margin:22px 0 14px;padding:12px 24px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none}
 
-#invite{margin-top:30px;scroll-margin-top:24px}
+form#invite{margin-top:30px;scroll-margin-top:24px}
 #invite label{font:600 20px/1.3 "Libre Caslon",Georgia,serif}
 #invite div{display:flex;gap:10px;margin:10px 0 12px}
 #invite input{flex:1;height:48px;padding:0 2px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:inherit;font:inherit}
@@ -81,18 +81,13 @@ footer .get{margin:0 24px 0 0;padding-block:12px;background:var(--on);color:var(
   .tour figcaption{font-size:15px}
 }
 
-.policy{max-width:calc(66ch + 2*clamp(20px,5vw,56px));padding-block:clamp(32px,6vw,72px) 72px}
-.policy h1{font-size:clamp(32px,6vw,44px);margin:20px 0 6px}
-.policy h2{font-size:20px;margin:36px 0 8px}
+.sheet{max-width:calc(66ch + 2*clamp(24px,7vw,80px));margin:clamp(10px,5vw,64px) auto clamp(40px,7vw,88px);width:calc(100% - 20px)}
+.policy{max-width:none;padding:clamp(28px,6vw,64px) clamp(14px,7vw,80px) clamp(40px,7vw,72px)}
+.policy p{text-wrap:wrap}
+.policy .back{display:inline-block;padding-block:8px;font-size:15px;text-decoration:none}
+.policy .back::before{content:"\2190" / "";margin-right:8px}
+.policy .back:hover{text-decoration:underline}
+.policy h1{font-size:clamp(31px,6vw,52px);line-height:1.12;letter-spacing:-.015em;margin:20px 0 10px}
+.policy h2{font-size:21px;margin:40px 0 8px}
 .policy p+p{margin-top:12px}
 .policy .first{margin-top:28px;font-size:18px}
-.policy ul{margin:8px 0;padding-left:1.2em}
-.policy li+li{margin-top:6px}
-
-@media(max-width:760px){
-  .top{grid-template-columns:minmax(0,1fr)}
-  .about{max-width:none}
-  .month{margin-inline:-10px}
-  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,5vw,56px)}
-  .shots figure{flex:0 0 72%;scroll-snap-align:start}
-}
