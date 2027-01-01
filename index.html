@@ -23,8 +23,16 @@
     <div class="story">
       <p>Finish a workout and put a tick on today. One tick doesn’t look like much. Do it for a few weeks and the month starts filling up with colour. You’ll want to add the next one.</p>
       <p>Kalpa is built around that feeling. You can see the work you’ve already put in and that makes it easier to show up again tomorrow.</p>
-      <a class="get" href="https://groups.google.com/g/kalpa-calendar-testers/about">Request an invite</a>
-      <p class="quiet">Kalpa isn’t on Google Play yet. Sign in to Google Groups with the account you use for Google Play and ask to join the testers. I’ll send you the install link when the test opens.</p>
+      <form id="invite" method="post" action="https://script.google.com/macros/s/AKfycbxykglCU9Y3VI4YBMGVXSoMX8JKVQ0tlbuCeMf7cPjL8mrKmb3NOsirwbTetXELMwEj/exec">
+        <label for="email">Request an invite</label>
+        <div>
+          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@gmail.com" aria-describedby="hint">
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="get">Send</button>
+        </div>
+        <p class="quiet" id="hint">Kalpa isn’t on Google Play yet. Use the Google account that’s on your phone’s Play Store. I’ll email you when the test opens. <a href="privacy/#invite">What I do with your email</a></p>
+      </form>
+      <p id="answer" role="status"></p>
     </div>
   </section>
   <section class="wrap tour">
@@ -40,10 +48,11 @@
   <div class="wrap">
     <div id="row" aria-hidden="true"></div>
     <p>I’ve built mobile apps for about ten years and Kalpa is one of my own design experiments. The idea came from a flatmate’s calendar. It’s free with no ads and no tracking. It doesn’t even have internet access.</p>
-    <a class="get" href="https://groups.google.com/g/kalpa-calendar-testers/about">Request an invite</a>
+    <a class="get" href="#invite">Request an invite</a>
     <a href="privacy/">Privacy policy</a>
   </div>
 </footer>
 <script src="calendar.js"></script>
+<script src="invite.js"></script>
 </body>
 </html>

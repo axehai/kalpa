@@ -35,6 +35,19 @@ h1{font-size:clamp(60px,9vw,120px);line-height:1;letter-spacing:-.02em;margin-le
 
 .get{display:inline-block;margin:22px 0 14px;padding:12px 24px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none}
 
+#invite{margin-top:30px;scroll-margin-top:24px}
+#invite label{font:600 20px/1.3 "Libre Caslon",Georgia,serif}
+#invite div{display:flex;gap:10px;margin:10px 0 12px}
+#invite input{flex:1;height:48px;padding:0 2px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:inherit;font:inherit}
+#invite input::placeholder{color:var(--soft);opacity:1}
+#invite input:focus{outline:0;border-bottom-color:var(--c0);box-shadow:0 1px 0 var(--c0)}
+#invite [name=website]{position:absolute;left:-9999px}
+#invite button{margin:0;border:0;font-family:inherit;cursor:pointer}
+#invite button:disabled{opacity:.6;cursor:default}
+#answer{margin-top:10px;font-size:16px}
+#answer:empty{display:none}
+#answer.sent{margin-top:30px;font:600 20px/1.45 "Libre Caslon",Georgia,serif}
+
 .tour{padding-bottom:72px}
 .tour>p{font:600 21px/1.45 "Libre Caslon",Georgia,serif}
 .tour>div{display:grid;gap:20px;margin-top:36px}
