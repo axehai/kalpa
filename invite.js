@@ -19,11 +19,11 @@
       if (!result.saved) throw new Error('not saved');
       form.hidden = more.hidden = true;
       answer.className = 'sent';
-      answer.textContent = `I’ve got your request. I’ll write to ${email}.`;
+      answer.textContent = `Thanks. I’ll write to ${email} when you can try Kalpa.`;
     } catch {
       button.disabled = false;
       button.textContent = 'Send';
-      answer.textContent = refused[why] || 'That didn’t reach me. Please try again or write to axehai25@gmail.com.';
+      answer.textContent = refused[why] || 'That didn’t send. Please try again or write to axehai25@gmail.com.';
     }
   });
   more.addEventListener('click', () => setTimeout(() => form.email.focus({ preventScroll: true })));
