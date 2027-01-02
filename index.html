@@ -7,7 +7,7 @@
 <meta name="description" content="A paper calendar for Android. Tick the days you do something and look back to see how it’s going.">
 <link rel="icon" href="images/icon.png">
 <link rel="preload" href="fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=31d9a1c">
+<link rel="stylesheet" href="style.css?v=f64b74f">
 </head>
 <body>
 <main>
@@ -24,15 +24,15 @@
       <p>My flatmate used to mark his calendar with colored markers. After a while you could see the patterns.</p>
       <p>Kalpa is that on your phone. For the gym or a new language or whatever you’ve just picked up.</p>
       <form id="invite" method="post" action="https://script.google.com/macros/s/AKfycbxykglCU9Y3VI4YBMGVXSoMX8JKVQ0tlbuCeMf7cPjL8mrKmb3NOsirwbTetXELMwEj/exec">
-        <label for="email">Request an invite</label>
+        <h2>Request an invite</h2>
+        <label for="email">Play Store email</label>
         <div>
-          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@gmail.com" aria-describedby="hint">
+          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="hint">
           <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="get">Send</button>
         </div>
-        <p class="quiet" id="hint">Kalpa isn’t on Google Play yet. Leave your Play Store email and I’ll write when you can try it. <a href="privacy/#invite">Privacy policy</a></p>
+        <p class="quiet" id="hint" role="status">Kalpa isn’t on Google Play yet. I’ll write when you can try it. <a href="privacy/#invite">Privacy policy</a></p>
       </form>
-      <p id="answer" role="status"></p>
     </div>
   </section>
   <section class="wrap tour">
@@ -52,7 +52,7 @@
     <a href="privacy/">Privacy policy</a>
   </div>
 </footer>
-<script src="calendar.js?v=31d9a1c"></script>
-<script src="invite.js?v=31d9a1c"></script>
+<script src="calendar.js?v=f64b74f"></script>
+<script src="invite.js?v=f64b74f"></script>
 </body>
 </html>

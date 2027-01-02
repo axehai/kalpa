@@ -36,17 +36,41 @@ h1{font-size:clamp(60px,9vw,120px);line-height:1;letter-spacing:-.02em;margin-le
 .get{display:inline-block;margin:22px 0 14px;padding:12px 24px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none}
 
 form#invite{margin-top:30px;scroll-margin-top:24px}
-#invite label{font:600 20px/1.3 "Libre Caslon",Georgia,serif}
-#invite div{display:flex;gap:10px;margin:10px 0 12px}
-#invite input{flex:1;height:48px;padding:0 2px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:inherit;font:inherit}
-#invite input::placeholder{color:var(--soft);opacity:1}
+#invite h2{font:600 20px/1.3 "Libre Caslon",Georgia,serif;margin:0 0 12px}
+#invite label{font-size:14px;line-height:1.3;color:var(--soft)}
+#invite div{display:flex;gap:10px;margin-bottom:12px}
+#invite input{flex:1;min-width:0;height:48px;padding:0 2px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:inherit;font:inherit;transition:border-color .3s}
 #invite input:focus{outline:0;border-bottom-color:var(--c0);box-shadow:0 1px 0 var(--c0)}
+#invite input:read-only{border-bottom-color:var(--line);box-shadow:none}
 #invite [name=website]{position:absolute;left:-9999px}
-#invite button{margin:0;border:0;font-family:inherit;cursor:pointer}
-#invite button:disabled{opacity:.6;cursor:default}
-#answer{margin-top:10px;font-size:16px}
-#answer:empty{display:none}
-#answer.sent{margin-top:30px;font:600 20px/1.45 "Libre Caslon",Georgia,serif}
+/* Room for the longest answer, so the page below doesn't move. */
+#hint{min-height:78px;transition:opacity .2s}
+#hint.said{color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+
+/* The button keeps its size: an envelope waits in it, slides out once the address is saved, and a tick stays. */
+#invite button{position:relative;flex:none;width:84px;height:48px;margin:0;padding:0;border:0;overflow:hidden;font-family:inherit;cursor:pointer;transition:background-color .3s}
+#invite button:disabled{cursor:default}
+#invite button>*{transition:opacity .18s}
+#invite svg{position:absolute;inset:0;margin:auto;opacity:0;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#invite .letter{width:24px;height:24px;stroke-width:1.5}
+#invite .mark{width:34px;height:34px;color:var(--c0)}
+.mark path{opacity:0}
+.flap{transform:scaleY(-1);transform-origin:12px 7px;transition:transform .24s ease-in-out}
+#invite :is(.sending,.sent) .word{opacity:0}
+#invite :is(.sending,.sent) .letter,#invite .sent .mark{opacity:1}
+.sending .letter{animation:wait 1.8s .4s ease-in-out infinite}
+.sent .flap{transform:none}
+.sent .letter{animation:leave .42s .3s cubic-bezier(.5,0,.8,.6) forwards}
+.sent .mark path{animation:show .01s calc(.8s + var(--n)*9ms) forwards}
+#invite .sent{background:none;transition-delay:.55s}
+@keyframes wait{50%{opacity:.45}}
+@keyframes leave{to{transform:translateX(46px);opacity:0}}
+@keyframes show{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #invite *{transition:none!important;animation:none!important}
+  #invite .sent .letter{opacity:0}
+  .sent .mark path{opacity:1}
+}
 
 .tour{padding-bottom:72px}
 .tour>p{font-size:17px;max-width:38ch}
