@@ -20,11 +20,12 @@
     button.setAttribute('aria-label', name);
     button.disabled = form.email.readOnly = state != '';
   };
-  const say = async text => {
+  const say = async (text, address) => {
     hint.style.opacity = 0;
     await wait(still.matches ? 0 : 200);
     hint.className = 'said';
     hint.textContent = text;
+    if (address) hint.append(Object.assign(document.createElement('small'), { textContent: address }));
     hint.style.opacity = '';
   };
   form.addEventListener('submit', async event => {
@@ -50,7 +51,7 @@
     more.hidden = true;
     show('sent', 'Sent');
     await wait(still.matches ? 0 : 900);
-    say(`Thanks. I’ll write to ${email} when you can try Kalpa.`);
+    say('Got it. I’ll email you when you can try Kalpa.', email);
   });
   more.addEventListener('click', () => setTimeout(() => form.email.focus({ preventScroll: true })));
 }
