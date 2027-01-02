@@ -21,7 +21,7 @@ a:hover{text-decoration-thickness:2px}
 .quiet{color:var(--soft);font-size:14px}
 
 main{overflow-x:clip}
-.top{display:grid;grid-template:"name" "pad" "story"/minmax(0,1fr);padding-block:28px 56px}
+.top{display:grid;grid-template:"name" "pad" "form"/minmax(0,1fr);padding-block:28px 36px}
 .top header{grid-area:name}
 h1{font-size:clamp(60px,9vw,120px);line-height:1;letter-spacing:-.02em;margin-left:-.04em}
 .lead{font:600 clamp(21px,2.3vw,28px)/1.3 "Libre Caslon",Georgia,serif;margin-top:6px}
@@ -30,12 +30,10 @@ h1{font-size:clamp(60px,9vw,120px);line-height:1;letter-spacing:-.02em;margin-le
 .pad button{position:absolute;right:6px;top:4.2%;width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;padding:12px}
 .pad button:hover{color:var(--ink)}
 .pad svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.story{grid-area:story;margin-top:44px;font-size:17px}
-.story p+p{margin-top:14px}
 
 .get{display:inline-block;margin:22px 0 14px;padding:12px 24px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none}
 
-form#invite{margin-top:30px;scroll-margin-top:24px}
+form#invite{grid-area:form;margin-top:44px;font-size:17px;scroll-margin-top:24px}
 #invite h2{font:600 20px/1.3 "Libre Caslon",Georgia,serif;margin:0 0 12px}
 #invite label{font-size:14px;line-height:1.3;color:var(--soft)}
 #invite div{display:flex;gap:10px;margin-bottom:12px}
@@ -89,10 +87,10 @@ footer a{display:inline-block;padding-block:10px;font-size:15px}
 footer .get{margin:0 24px 0 0;padding-block:12px;background:var(--on);color:var(--flood)}
 
 @media(min-width:760px){
-  .top{grid-template:"name pad" auto "story pad" 1fr/minmax(0,4fr) minmax(0,5fr);column-gap:clamp(36px,7vw,104px);padding-block:clamp(40px,5vw,64px) 88px}
-  .top header{align-self:end;padding-top:clamp(0px,3vw,48px)}
+  .top{grid-template:"name pad" 1fr "form pad" 1fr/minmax(0,4fr) minmax(0,5fr);column-gap:clamp(36px,7vw,104px);padding-block:clamp(40px,5vw,64px) 88px}
+  .top header{align-self:end}
   .pad{margin:0;width:min(100%,(100svh - 100px)*.872);min-width:340px;justify-self:end;align-self:start}
-  .story{margin-top:28px;max-width:38ch}
+  form#invite{margin-top:52px;max-width:38ch}
   .tour{padding-block:24px 112px}
   .tour>div{grid-template-columns:repeat(3,minmax(0,210px));justify-content:space-between;gap:32px;margin-top:56px}
   figure{display:block}

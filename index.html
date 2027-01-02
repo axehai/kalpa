@@ -7,7 +7,7 @@
 <meta name="description" content="A paper calendar for Android. Tick the days you do something and look back to see how it’s going.">
 <link rel="icon" href="images/icon.png">
 <link rel="preload" href="fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=0f84672">
+<link rel="stylesheet" href="style.css?v=2051301">
 </head>
 <body>
 <main>
@@ -20,22 +20,19 @@
       <canvas id="month" role="img" aria-label="A calendar month filling up with colored ticks and a few red crosses, one day at a time"></canvas>
       <button id="play"><svg viewBox="0 0 24 24"><path id="sign"/></svg></button>
     </div>
-    <div class="story">
-      <p>Kalpa is for the gym or a new language or whatever you’ve just picked up. You tick the days you did it and see how consistent you’ve been.</p>
-      <form id="invite" method="post" action="https://script.google.com/macros/s/AKfycbxykglCU9Y3VI4YBMGVXSoMX8JKVQ0tlbuCeMf7cPjL8mrKmb3NOsirwbTetXELMwEj/exec">
-        <h2>Request an invite</h2>
-        <label for="email">Play Store email</label>
-        <div>
-          <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="hint">
-          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="get">Send</button>
-        </div>
-        <p class="quiet" id="hint" role="status">Kalpa isn’t on Google Play yet. I’ll write when you can try it. <a href="privacy/#invite">Privacy policy</a></p>
-      </form>
-    </div>
+    <form id="invite" method="post" action="https://script.google.com/macros/s/AKfycbxykglCU9Y3VI4YBMGVXSoMX8JKVQ0tlbuCeMf7cPjL8mrKmb3NOsirwbTetXELMwEj/exec">
+      <h2>Request an invite</h2>
+      <label for="email">Play Store email</label>
+      <div>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="hint">
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="get">Send</button>
+      </div>
+      <p class="quiet" id="hint" role="status">Kalpa isn’t on Google Play yet. I’ll write when you can try it. <a href="privacy/#invite">Privacy policy</a></p>
+    </form>
   </section>
   <section class="wrap tour">
-    <p>You’ll miss some days. Those get a red cross so you see the month as it really went.</p>
+    <p>Kalpa is for the gym or a new language or whatever you’ve just picked up. You tick the days you did it and see how consistent you’ve been.</p>
     <div>
       <figure><img class="low" src="images/day.webp" width="720" height="1280" alt="A day open in Kalpa, with Done and Missed beside each activity"><figcaption>Tap a day to mark it. You can still go back if you forgot yesterday.</figcaption></figure>
       <figure><img class="low" src="images/ideas.webp" width="720" height="1280" alt="Ideas for a first activity, such as Swim, Date night and Read"><figcaption>Pick something from the list or write your own.</figcaption></figure>
@@ -51,7 +48,7 @@
     <a href="privacy/">Privacy policy</a>
   </div>
 </footer>
-<script src="calendar.js?v=0f84672"></script>
-<script src="invite.js?v=0f84672"></script>
+<script src="calendar.js?v=2051301"></script>
+<script src="invite.js?v=2051301"></script>
 </body>
 </html>
